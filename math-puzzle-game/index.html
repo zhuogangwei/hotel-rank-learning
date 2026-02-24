@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Puzzle Challenge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <h1 class="title">Math Puzzle Challenge</h1>
+            <p class="subtitle">Train your brain with fun math puzzles!</p>
+
+            <div class="difficulty-selector">
+                <h2>Choose Your Difficulty</h2>
+                <div class="difficulty-cards">
+                    <button class="difficulty-card" data-difficulty="easy" onclick="selectDifficulty('easy')">
+                        <span class="diff-icon">&#x1F31F;</span>
+                        <span class="diff-name">Easy</span>
+                        <span class="diff-desc">Addition &amp; Subtraction<br>Numbers up to 20</span>
+                    </button>
+                    <button class="difficulty-card" data-difficulty="medium" onclick="selectDifficulty('medium')">
+                        <span class="diff-icon">&#x1F525;</span>
+                        <span class="diff-name">Medium</span>
+                        <span class="diff-desc">All 4 operations<br>Numbers up to 50</span>
+                    </button>
+                    <button class="difficulty-card" data-difficulty="hard" onclick="selectDifficulty('hard')">
+                        <span class="diff-icon">&#x26A1;</span>
+                        <span class="diff-name">Hard</span>
+                        <span class="diff-desc">Multi-step puzzles<br>Numbers up to 100</span>
+                    </button>
+                    <button class="difficulty-card" data-difficulty="genius" onclick="selectDifficulty('genius')">
+                        <span class="diff-icon">&#x1F9E0;</span>
+                        <span class="diff-name">Genius</span>
+                        <span class="diff-desc">Exponents, roots &amp; more<br>Think outside the box!</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="puzzle-type-selector">
+                <h2>Choose Puzzle Type</h2>
+                <div class="type-cards">
+                    <button class="type-card active" data-type="solve" onclick="selectType('solve')">
+                        <span class="type-icon">&#x1F522;</span>
+                        <span class="type-name">Solve It</span>
+                        <span class="type-desc">Find the answer</span>
+                    </button>
+                    <button class="type-card" data-type="missing" onclick="selectType('missing')">
+                        <span class="type-icon">&#x2753;</span>
+                        <span class="type-name">Missing Number</span>
+                        <span class="type-desc">Fill in the blank</span>
+                    </button>
+                    <button class="type-card" data-type="compare" onclick="selectType('compare')">
+                        <span class="type-icon">&#x2696;&#xFE0F;</span>
+                        <span class="type-name">Compare</span>
+                        <span class="type-desc">Greater, less, or equal?</span>
+                    </button>
+                    <button class="type-card" data-type="mixed" onclick="selectType('mixed')">
+                        <span class="type-icon">&#x1F3B2;</span>
+                        <span class="type-name">Mixed</span>
+                        <span class="type-desc">A bit of everything!</span>
+                    </button>
+                </div>
+            </div>
+
+            <button class="start-btn" onclick="startGame()">Start Game!</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="header-item">
+                    <span class="header-label">Score</span>
+                    <span id="score" class="header-value">0</span>
+                </div>
+                <div class="header-item">
+                    <span class="header-label">Streak</span>
+                    <span id="streak" class="header-value">0</span>
+                </div>
+                <div class="header-item">
+                    <span class="header-label">Time</span>
+                    <span id="timer" class="header-value">0:00</span>
+                </div>
+                <div class="header-item">
+                    <span class="header-label">Question</span>
+                    <span id="question-num" class="header-value">1/10</span>
+                </div>
+            </div>
+
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+
+            <div id="puzzle-area" class="puzzle-area">
+                <!-- Puzzle content dynamically inserted here -->
+            </div>
+
+            <div id="answer-area" class="answer-area">
+                <!-- Answer input dynamically inserted here -->
+            </div>
+
+            <div id="feedback" class="feedback hidden"></div>
+
+            <div class="game-controls">
+                <button id="hint-btn" class="control-btn hint-btn" onclick="showHint()">Hint</button>
+                <button id="skip-btn" class="control-btn skip-btn" onclick="skipPuzzle()">Skip</button>
+                <button class="control-btn quit-btn" onclick="quitGame()">Quit</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <h1 class="results-title" id="results-title">Great Job!</h1>
+            <div class="results-stats">
+                <div class="stat-card">
+                    <span class="stat-value" id="final-score">0</span>
+                    <span class="stat-label">Points</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="correct-count">0</span>
+                    <span class="stat-label">Correct</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="best-streak">0</span>
+                    <span class="stat-label">Best Streak</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="final-time">0:00</span>
+                    <span class="stat-label">Time</span>
+                </div>
+            </div>
+            <div id="stars-container" class="stars-container"></div>
+            <div class="results-buttons">
+                <button class="start-btn" onclick="playAgain()">Play Again</button>
+                <button class="control-btn" onclick="goHome()">Change Difficulty</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

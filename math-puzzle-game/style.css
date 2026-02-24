@@ -1,0 +1,544 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #0f0c29;
+    --bg-secondary: #302b63;
+    --bg-tertiary: #24243e;
+    --accent-blue: #4fc3f7;
+    --accent-green: #66bb6a;
+    --accent-red: #ef5350;
+    --accent-yellow: #fdd835;
+    --accent-purple: #ab47bc;
+    --accent-orange: #ffa726;
+    --text-primary: #ffffff;
+    --text-secondary: #b0bec5;
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary), var(--bg-tertiary));
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+#app {
+    width: 100%;
+    max-width: 700px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===== Screens ===== */
+.screen {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.4s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Start Screen ===== */
+.title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.difficulty-selector, .puzzle-type-selector {
+    width: 100%;
+    margin-top: 30px;
+}
+
+.difficulty-selector h2, .puzzle-type-selector h2 {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.difficulty-cards, .type-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.difficulty-card, .type-card {
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: 16px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.difficulty-card:hover, .type-card:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.difficulty-card.selected {
+    border-color: var(--accent-blue);
+    background: rgba(79, 195, 247, 0.15);
+    box-shadow: 0 0 20px rgba(79, 195, 247, 0.2);
+}
+
+.type-card.active {
+    border-color: var(--accent-purple);
+    background: rgba(171, 71, 188, 0.15);
+    box-shadow: 0 0 20px rgba(171, 71, 188, 0.2);
+}
+
+.diff-icon, .type-icon {
+    font-size: 2rem;
+}
+
+.diff-name, .type-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.diff-desc, .type-desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* ===== Start Button ===== */
+.start-btn {
+    margin-top: 30px;
+    padding: 16px 60px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    box-shadow: 0 4px 20px rgba(79, 195, 247, 0.3);
+}
+
+.start-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 30px rgba(79, 195, 247, 0.5);
+}
+
+/* ===== Game Screen ===== */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 16px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    margin-top: 20px;
+    border: 1px solid var(--card-border);
+}
+
+.header-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.header-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.header-value {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--accent-blue);
+}
+
+/* ===== Progress Bar ===== */
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background: var(--card-bg);
+    border-radius: 3px;
+    margin-top: 16px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+/* ===== Puzzle Area ===== */
+.puzzle-area {
+    width: 100%;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 30px;
+    padding: 30px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+}
+
+.puzzle-question {
+    font-size: 2.2rem;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 2px;
+    line-height: 1.5;
+}
+
+.puzzle-instruction {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-top: 10px;
+    text-align: center;
+}
+
+.puzzle-blank {
+    display: inline-block;
+    min-width: 60px;
+    border-bottom: 3px dashed var(--accent-yellow);
+    margin: 0 4px;
+    color: var(--accent-yellow);
+    text-align: center;
+}
+
+/* ===== Answer Area ===== */
+.answer-area {
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.answer-input-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    max-width: 400px;
+}
+
+.answer-input {
+    flex: 1;
+    padding: 14px 20px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    border: 2px solid var(--card-border);
+    border-radius: 14px;
+    background: var(--card-bg);
+    color: var(--text-primary);
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.answer-input:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 15px rgba(79, 195, 247, 0.2);
+}
+
+.submit-btn {
+    padding: 14px 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent-green), #43a047);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.submit-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Compare buttons */
+.compare-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.compare-btn {
+    padding: 16px 32px;
+    font-size: 1.6rem;
+    font-weight: 800;
+    border: 2px solid var(--card-border);
+    border-radius: 14px;
+    background: var(--card-bg);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    min-width: 70px;
+}
+
+.compare-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.compare-btn.selected {
+    border-color: var(--accent-blue);
+    background: rgba(79, 195, 247, 0.2);
+}
+
+/* ===== Feedback ===== */
+.feedback {
+    width: 100%;
+    text-align: center;
+    padding: 16px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 16px;
+    transition: all 0.3s ease;
+}
+
+.feedback.hidden {
+    display: none;
+}
+
+.feedback.correct {
+    background: rgba(102, 187, 106, 0.15);
+    border: 1px solid rgba(102, 187, 106, 0.3);
+    color: var(--accent-green);
+}
+
+.feedback.wrong {
+    background: rgba(239, 83, 80, 0.15);
+    border: 1px solid rgba(239, 83, 80, 0.3);
+    color: var(--accent-red);
+}
+
+.feedback.hint {
+    background: rgba(253, 216, 53, 0.15);
+    border: 1px solid rgba(253, 216, 53, 0.3);
+    color: var(--accent-yellow);
+}
+
+/* ===== Game Controls ===== */
+.game-controls {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.control-btn {
+    padding: 10px 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 2px solid var(--card-border);
+    border-radius: 12px;
+    background: var(--card-bg);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--text-primary);
+}
+
+.hint-btn:hover {
+    border-color: var(--accent-yellow);
+    color: var(--accent-yellow);
+}
+
+.skip-btn:hover {
+    border-color: var(--accent-orange);
+    color: var(--accent-orange);
+}
+
+.quit-btn:hover {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+}
+
+/* ===== Results Screen ===== */
+.results-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    margin-top: 40px;
+    text-align: center;
+    background: linear-gradient(135deg, var(--accent-yellow), var(--accent-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.results-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    gap: 6px;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent-blue);
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stars-container {
+    display: flex;
+    gap: 8px;
+    margin-top: 24px;
+    font-size: 2.5rem;
+}
+
+.star {
+    animation: starPop 0.4s ease forwards;
+    opacity: 0;
+}
+
+.star:nth-child(1) { animation-delay: 0.2s; }
+.star:nth-child(2) { animation-delay: 0.4s; }
+.star:nth-child(3) { animation-delay: 0.6s; }
+.star:nth-child(4) { animation-delay: 0.8s; }
+.star:nth-child(5) { animation-delay: 1.0s; }
+
+@keyframes starPop {
+    0% { opacity: 0; transform: scale(0) rotate(-30deg); }
+    70% { transform: scale(1.3) rotate(10deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.results-buttons {
+    display: flex;
+    gap: 16px;
+    margin-top: 30px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* ===== Animations ===== */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.shake {
+    animation: shake 0.4s ease;
+}
+
+.bounce {
+    animation: bounce 0.3s ease;
+}
+
+@keyframes confetti-fall {
+    0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+.confetti {
+    position: fixed;
+    top: 0;
+    font-size: 1.5rem;
+    animation: confetti-fall 3s ease-in forwards;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 500px) {
+    .title { font-size: 1.8rem; }
+    .difficulty-cards, .type-cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .difficulty-card, .type-card { padding: 14px 10px; }
+    .diff-icon, .type-icon { font-size: 1.5rem; }
+    .puzzle-question { font-size: 1.6rem; }
+    .game-header { padding: 12px 8px; }
+    .header-value { font-size: 1.1rem; }
+    .compare-btn { padding: 12px 20px; font-size: 1.3rem; }
+}
